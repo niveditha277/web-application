@@ -3,14 +3,12 @@ import java.text.DecimalFormat;
 import java.util.HashMap;
 import java.util.Scanner;
 
-// Account class (parent class)
 class Account {
     private int customerNumber;
     private int pinNumber;
     private double checkingBalance = 0;
     private double savingBalance = 0;
 
-    // Getter and setter methods
     public int getCustomerNumber() {
         return customerNumber;
     }
@@ -35,27 +33,23 @@ class Account {
         return savingBalance;
     }
 
-    // Calculate checking account balance after withdrawal
     public double calcCheckingWithdraw(double amount) {
-        checkingBalance = (checkingBalance - amount);
+        checkingBalance -= amount;
         return checkingBalance;
     }
 
-    // Calculate saving account balance after withdrawal
     public double calcSavingWithdraw(double amount) {
-        savingBalance = (savingBalance - amount);
+        savingBalance -= amount;
         return savingBalance;
     }
 
-    // Calculate checking account balance after deposit
     public double calcCheckingDeposit(double amount) {
-        checkingBalance = (checkingBalance + amount);
+        checkingBalance += amount;
         return checkingBalance;
     }
 
-    // Calculate saving account balance after deposit
     public double calcSavingDeposit(double amount) {
-        savingBalance = (savingBalance + amount);
+        savingBalance += amount;
         return savingBalance;
     }
 }
@@ -63,7 +57,7 @@ class Account {
 public class OptionMenu extends Account {
     Scanner menuInput = new Scanner(System.in);
     DecimalFormat moneyFormat = new DecimalFormat("'$'###,##0.00");
-    HashMap<Integer, Integer> data = new HashMap<Integer, Integer>();
+    HashMap<Integer, Integer> data = new HashMap<>();
 
     public void getLogin() throws IOException {
         int x = 1;
@@ -77,9 +71,9 @@ public class OptionMenu extends Account {
                 System.out.print("Enter your PIN Number: ");
                 setPinNumber(menuInput.nextInt());
             } catch (Exception e) {
-                System.out.println("\n" + "Invalid Character(s). Only Numbers." + "\n");
+                System.out.println("\nInvalid Character(s). Only Numbers.\n");
                 x = 2;
-                menuInput.nextLine(); // Clear the scanner buffer
+                menuInput.nextLine();
             }
 
             int cn = getCustomerNumber();
@@ -87,9 +81,9 @@ public class OptionMenu extends Account {
 
             if (data.containsKey(cn) && data.get(cn).equals(pn)) {
                 getAccountType();
-                x = 2; // Exit the loop after successful login
+                x = 2;
             } else {
-                System.out.println("\n" + "Wrong Customer Number or Pin Number" + "\n");
+                System.out.println("\nWrong Customer Number or Pin Number\n");
             }
         } while (x == 1);
     }
@@ -114,7 +108,7 @@ public class OptionMenu extends Account {
                 System.out.println("Thank you for using this ATM, bye.\n");
                 break;
             default:
-                System.out.println("\n" + "Invalid Choice." + "\n");
+                System.out.println("\nInvalid Choice.\n");
                 getAccountType();
         }
     }
@@ -146,7 +140,7 @@ public class OptionMenu extends Account {
                 System.out.println("Thank You for using this ATM, bye.");
                 break;
             default:
-                System.out.println("\n" + "Invalid Choice." + "\n");
+                System.out.println("\nInvalid Choice.\n");
                 getChecking();
         }
     }
@@ -178,7 +172,7 @@ public class OptionMenu extends Account {
                 System.out.println("Thank You for using this ATM, bye.");
                 break;
             default:
-                System.out.println("\n" + "Invalid Choice." + "\n");
+                System.out.println("\nInvalid Choice.\n");
                 getSaving();
         }
     }
@@ -235,7 +229,6 @@ public class OptionMenu extends Account {
         }
     }
 
-    // Main method to run the ATM system
     public static void main(String[] args) {
         OptionMenu atm = new OptionMenu();
         try {
